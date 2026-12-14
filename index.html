@@ -128,7 +128,7 @@ figure{margin:0}
 .not-with{margin-top:20px;font-size:14px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 14px}
 .not-with span{text-decoration:line-through;text-decoration-color:var(--cta);text-decoration-thickness:1.2px}
 .quote{margin-top:28px;padding-left:20px;border-left:3px solid var(--sea);font:600 clamp(18px,1.9vw,21px)/1.45 var(--f-sans);letter-spacing:-.015em;color:var(--ink)}
-.ruled{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.ruled{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-strong)}
 .ruled li{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule);font:500 17px/1.35 var(--f-sans)}
 .aud-bar{margin-top:52px;padding-top:32px;border-top:1px solid var(--rule);display:grid;gap:24px}
 .aud-bar>div strong{display:block;font:600 15.5px/1.3 var(--f-sans);margin-bottom:5px}
@@ -140,7 +140,7 @@ figure{margin:0}
 .photo-break figcaption{padding:12px var(--gutter);max-width:calc(var(--max) + 2*var(--gutter));margin-inline:auto;font-size:13px;color:var(--muted);border-bottom:1px solid var(--rule)}
 
 /* 3. BENEFITS: Editorial 2x2 ruled grid (flagship promise highlighted softly in stone) */
-.bgrid{display:grid;border-top:1px solid var(--ink)}
+.bgrid{display:grid;border-top:1px solid var(--rule-strong)}
 .bitem{padding:30px 0;border-bottom:1px solid var(--rule);display:grid;gap:8px}
 .bitem .num{font:800 32px/1 var(--f-serif);letter-spacing:-.035em;color:var(--sea);font-variant-numeric:tabular-nums}
 .bitem h3{font-size:18px;margin-top:4px}
@@ -148,18 +148,18 @@ figure{margin:0}
 .bitem.lead-item{background:var(--stone);padding:30px 26px;margin-inline:-26px}
 
 /* 4. VALUE: Authentic editorial ledger (no SaaS pricing cards!) */
-.ledger{border-top:1.5px solid var(--ink)}
+.ledger{border-top:1px solid var(--rule-strong)}
 .lrow{display:grid;gap:8px 24px;padding:24px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 .lrow .lnum{font:500 13px/1 var(--f-sans);color:var(--muted);letter-spacing:.05em}
 .lrow h3{font-size:18px}
 .lrow p{font-size:14.5px;color:var(--ink-2);line-height:1.6;margin-top:4px;max-width:56ch}
 .lrow .lval{font-size:14px;white-space:nowrap}
-.ltotal{padding:22px 0;border-bottom:1.5px solid var(--ink);display:grid;gap:10px}
+.ltotal{padding:22px 0;border-bottom:1px solid var(--rule-strong);display:grid;gap:10px}
 .ltotal>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:600 16.5px/1.35 var(--f-sans)}
 .ltotal>div:last-child{font-weight:400;font-size:15px;color:var(--ink-2)}
 
 /* 5. TOPICS: Clean 2-col editorial index */
-.tindex{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--ink)}
+.tindex{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--rule-strong)}
 .tindex li{padding:22px 0;border-bottom:1px solid var(--rule);display:flex;gap:14px;align-items:flex-start}
 .tindex h3{font-size:16.5px;margin-bottom:3px}
 .tindex p{font-size:14.5px;color:var(--ink-2);line-height:1.55}
@@ -172,7 +172,7 @@ figure{margin:0}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:44px}
 .gal img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .gal figcaption{margin-top:8px;font-size:12.5px;color:var(--muted)}
-.stages{display:grid;gap:32px;border-top:1px solid var(--ink);padding-top:28px}
+.stages{display:grid;gap:32px;border-top:1px solid var(--rule-strong);padding-top:28px}
 .stage .st-k{font:600 12px/1 var(--f-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sea);margin-bottom:10px}
 .stage h3{font:700 21px/1.25 var(--f-serif);letter-spacing:-.025em;margin-bottom:10px}
 .stage>p{font-size:15px;color:var(--ink-2);line-height:1.65}
@@ -181,7 +181,7 @@ figure{margin:0}
 .day b{display:block;font:600 13.5px/1.3 var(--f-sans);color:var(--ink);margin-bottom:2px}
 
 /* 7. ALL INCLUSIVE: Compact 2-col checklist on stone */
-.incl{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--ink)}
+.incl{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--rule-strong)}
 .incl li{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--rule);font:500 15.5px/1.4 var(--f-sans)}
 
 /* 8. HOSTS: Real editorial portraits (large 4:5 frame, not tiny circle!) */
@@ -193,7 +193,7 @@ figure{margin:0}
 .host h3{font:700 24px/1.2 var(--f-serif);letter-spacing:-.025em}
 .host .role{font-size:14px;color:var(--sea);font-weight:600;margin-top:4px}
 .host .bio{font-size:15px;color:var(--ink-2);line-height:1.68;max-width:46ch}
-.host .in{justify-self:start;font:600 14px/1 var(--f-sans);color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:3px}
+.host .in{justify-self:start;font:600 14px/1 var(--f-sans);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule-strong);padding-bottom:3px}
 .host .in:hover{color:var(--sea);border-color:var(--sea)}
 
 /* 9. SAILING */
@@ -354,9 +354,6 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
 
 
 /* Upgraded modern animations: button sheen, map pin pulse, smooth image reveal, parallax photo */
-.btn{position:relative;overflow:hidden}
-.btn::before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.22),transparent);transition:left .55s ease}
-.btn:hover::before{left:130%}
 @keyframes pinPulse{0%{box-shadow:0 0 0 0 rgba(20,92,110,.45)}70%{box-shadow:0 0 0 9px rgba(20,92,110,0)}100%{box-shadow:0 0 0 0 rgba(20,92,110,0)}}
 @keyframes pinPulseStart{0%{box-shadow:0 0 0 0 rgba(200,84,45,.5)}70%{box-shadow:0 0 0 10px rgba(200,84,45,0)}100%{box-shadow:0 0 0 0 rgba(200,84,45,0)}}
 .map-pin i{animation:pinPulse 2.4s ease-out infinite}
@@ -421,11 +418,6 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
           <h2 data-en="What you can&rsquo;t discuss at work or at home">O čem ve firmě ani doma nemluvíte</h2>
           <p class="lead" data-en="Owners and directors carry problems they cannot share with employees, competitors or family. They need a peer or a partner who has been in the same place.">Majitelé a ředitelé nesou problémy, které nemohou probrat se zaměstnanci, s konkurencí ani s rodinou. Potřebují parťáka, který byl na stejném místě.</p>
         </div>
-        <div class="not-with">
-          <span data-en="employees">zaměstnanci</span>
-          <span data-en="competitors">konkurence</span>
-          <span data-en="family">rodina</span>
-        </div>
         <p class="quote" data-en="On board, you talk to people in your position. What is said on board stays on board.">„Na lodi mluvíte s lidmi ve vaší situaci. Co zazní na palubě, na palubě zůstane.“</p>
       </div>
       <ul class="ruled">
@@ -440,7 +432,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
     <div class="aud-bar">
       <div><strong data-en="Who it is for">Pro koho plavba je</strong><p data-en="Company owners and senior managers who decide on budgets and want clear business value.">Majitelé firem a vrcholoví manažeři, kteří hledají jasný byznysový přínos i týden na moři.</p></div>
       <div><strong data-en="Small group of 12">Malá skupina 12 hostů</strong><p data-en="2 catamarans, 6 guests per boat. Small enough for real, open conversations.">2 katamarány, po 6 hostech na lodi. Dost malá skupina pro skutečně otevřené rozhovory.</p></div>
-      <div><strong data-en="Confidentiality">Pravidlo důvěrnosti</strong><p data-en="No spectators and no sales pitches. What is said on board stays on board.">Žádní diváci ani prodejní prezentace. Co zazní na palubě, na palubě zůstane.</p></div>
+      <div><strong data-en="Confidentiality">Pravidlo důvěrnosti</strong><p data-en="No spectators and no sales pitches. Honest experience sharing among peers.">Žádné prodejní prezentace ani nezvaní hosté. Otevřené sdílení zkušeností mezi rovnými.</p></div>
     </div>
     <div class="sec-cta"><a class="btn" href="#form"><span data-en="Register your interest">Registrovat zájem</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
@@ -493,7 +485,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
       <div class="val-side">
         <h2 data-en="You get more than the trip">Získáte víc než plavbu</h2>
         <p class="lead" data-en="Three things you would normally buy separately, in one week: a fully organised sailing week, an expert programme and an analysis of your company.">Tři věci, které byste jinak kupovali zvlášť, v jednom týdnu: plně zorganizovaná plavba, odborný program a analýza vaší firmy.</p>
-        <div style="margin-top:26px"><a class="btn" href="#form"><span data-en="Register your interest">Registrovat zájem</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div style="margin-top:26px"><a class="btn" href="#form"><span data-en="Ask for details">Vyžádat detaily</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
       <div class="ledger">
       <div class="lrow">
@@ -501,21 +493,21 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
           <h3 data-en="Fully organised sailing week">Plně zorganizovaná plavba</h3>
           <p data-en="7 nights on a 45 to 46 ft catamaran, skipper, marinas, food, drinks within a limit and flights.">7 nocí na katamaránu 45 až 46 stop, skipper, přístavy, jídlo, nápoje v limitu a letenky.</p>
         </div>
-        <div class="lval" style="color:var(--sea);font-weight:600" data-en="Included">Součást balíčku</div>
+        <div class="lval" style="color:var(--sea);font-weight:600" data-en="7 nights · all inclusive">7 nocí · all inclusive</div>
       </div>
       <div class="lrow">
         <div>
           <h3 data-en="Expert programme">Odborný program</h3>
           <p data-en="Workshops, moderated discussions between guests and one-to-ones with two hosts.">Workshopy, moderované diskuse mezi hosty a individuální rozhovory s oběma hostiteli.</p>
         </div>
-        <div class="lval" style="color:var(--sea);font-weight:600" data-en="Included">Součást balíčku</div>
+        <div class="lval" style="color:var(--sea);font-weight:600" data-en="2 hosts · all week">2 hostitelé · celý týden</div>
       </div>
       <div class="lrow">
         <div>
           <h3 data-en="Analysis of your company">Analýza vaší firmy</h3>
           <p data-en="Communication, processes and marketing, based on interviews and data the hosts collect during the week.">Komunikace, procesy a marketing, z rozhovorů a dat, která hostitelé během týdne sesbírají.</p>
         </div>
-        <div class="lval" style="color:var(--sea);font-weight:600" data-en="Included">Součást balíčku</div>
+        <div class="lval" style="color:var(--sea);font-weight:600" data-en="Within 7 days">Do 7 dní po návratu</div>
       </div>
       <div class="ltotal">
         <div><span data-en="Combined value of the week">Celková hodnota balíčku</span><span style="color:var(--sea)" data-en="All in one week">Vše v jednom týdnu</span></div>
@@ -644,7 +636,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
         <p class="bio" data-en="PR, public affairs, internal and crisis communication, company structure. 25 years of running a global organisation. Guest-host on the second boat, sailed by an experienced skipper.">PR, public affairs, interní a krizová komunikace, struktura firmy. 25 let vedl globální organizaci. Hostitel na druhé lodi, kterou vede zkušený skipper.</p>
       </article>
     </div>
-    <div class="sec-cta"><a class="btn" href="#form"><span data-en="Register your interest">Registrovat zájem</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="sec-cta"><a class="btn" href="#form"><span data-en="Get in touch with us">Spojit se s námi</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
