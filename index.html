@@ -643,7 +643,9 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
 
 <script>
 (function () {
-  var FORM_ENDPOINT = "";
+  var SUPABASE_URL = "https://rzxufvvxkxpuhmedjilu.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_JQh0bgg54vLOV5fBJSBvQw_O67W01nN";
+  var SUPABASE_TABLE = "sailing_week_leads";
   var html = document.documentElement;
   var nodes = document.querySelectorAll("[data-en]");
   nodes.forEach(function (n) { n.setAttribute("data-cs", n.innerHTML); });
@@ -686,10 +688,29 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); show(T[lang].bad, false); return; }
-    if (!FORM_ENDPOINT) { show(T[lang].preview, true); return; }
+    if (!SUPABASE_ANON_KEY) { show(T[lang].preview, true); return; }
     var sb = form.querySelector("button[type=submit]"); sb.disabled = true;
-    fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(Object.fromEntries(new FormData(form).entries())) })
+    var fd = Object.fromEntries(new FormData(form).entries());
+    var payload = {
+      name: (fd.name || "").trim(),
+      company: (fd.company || "").trim(),
+      role: (fd.role || "").trim(),
+      email: (fd.email || "").trim(),
+      phone: (fd.phone || "").trim(),
+      note: (fd.note || "").trim() || null,
+      consent: true,
+      lang: lang,
+      source_url: window.location.href
+    };
+    fetch(SUPABASE_URL + "/rest/v1/" + SUPABASE_TABLE, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_ANON_KEY,
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(payload)
+    })
       .then(function (r) { if (!r.ok) throw new Error(); show(T[lang].ok, true); form.reset(); })
       .catch(function () { show(T[lang].fail, false); })
       .finally(function () { sb.disabled = false; });
