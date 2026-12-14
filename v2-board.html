@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="cs" data-theme="light">
+<html lang="cs" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -14,22 +14,23 @@
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
 :root{
-  --white:#FFFFFF;
-  --surface:#F4F6FA;
-  --navy:#142442;
-  --navy-2:#1F355C;
-  --gold:#D3AD52;
-  --gold-hover:#C0993D;
-  --ink:#142442;
-  --ink-2:#4B586E;
-  --muted:#788496;
-  --line:#E2E6EE;
-  --line-strong:#CBD3E0;
+  --white:#0B1118;
+  --surface:#111923;
+  --card:#15202D;
+  --navy:#0E1722;
+  --navy-2:#192738;
+  --gold:#E0B85C;
+  --gold-hover:#ECC872;
+  --ink:#F3F6FA;
+  --ink-2:#9AA8B8;
+  --muted:#748396;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.16);
   --f:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;
   --max:1140px;
   --gutter:26px;
-  --r:3px;
-  color-scheme:light;
+  --r:4px;
+  color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;overflow-x:clip;background:var(--white);color:var(--ink);font:400 16px/1.68 var(--f);-webkit-font-smoothing:antialiased}
@@ -264,6 +265,49 @@ figure{margin:0}
   .sec{padding:96px 0}
   .form-box{padding:36px}
 }
+
+/* Luxury dark Adriatic refinements */
+.btn{color:#0B1118;box-shadow:0 4px 18px rgba(224,184,92,.22)}
+.btn:hover{box-shadow:0 8px 26px rgba(224,184,92,.32)}
+.top.scrolled,.top.open{background:rgba(11,17,24,.90);border-bottom-color:var(--line);color:#FFFFFF;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.top.scrolled .brand svg,.top.open .brand svg{color:var(--gold)}
+.top.scrolled .nav a,.top.open .nav a{color:rgba(243,246,250,.76)}
+.top.scrolled .nav a:hover,.top.open .nav a:hover{color:#FFFFFF}
+.top.scrolled .lang button[aria-pressed="true"],.top.open .lang button[aria-pressed="true"]{color:#FFFFFF}
+.top.scrolled .menu-btn i,.top.open .menu-btn i{background:#FFFFFF}
+.hero-scrim{background:linear-gradient(96deg,rgba(8,14,22,.90) 0%,rgba(8,14,22,.68) 48%,rgba(8,14,22,.22) 100%),linear-gradient(180deg,rgba(8,14,22,.22) 0%,rgba(11,17,24,1) 100%)}
+.aud-card,.bcard,.pcard,.tgrid li,.stage,.host,.form-box{background:var(--card);border-color:var(--line)}
+.aud-card{border-top:2px solid var(--gold)}
+.bcard{border-top:2px solid rgba(255,255,255,.18)}
+.bcard:hover,.pcard:hover,.tgrid li:hover{box-shadow:0 16px 36px rgba(0,0,0,.38);border-color:rgba(224,184,92,.32)}
+.bcard.flagship{background:linear-gradient(160deg,#1B2B3D 0%,#121C28 100%);border-color:rgba(224,184,92,.45);border-top:3px solid var(--gold)}
+.bcard .num{color:var(--gold)}
+.pcard .ptag,.stage .sk,.host .role{color:var(--gold)}
+.val-summary{background:var(--card);border-color:var(--line);border-left:3px solid var(--gold)}
+.val-summary span[style*="#9A7421"]{color:var(--gold)!important}
+.navy-cta{background:linear-gradient(135deg,#162536 0%,#0E1722 100%);border-block:1px solid rgba(224,184,92,.25)}
+.incl li{background:var(--card);border-color:var(--line)}
+.host .in{color:#FFFFFF;border-bottom-color:var(--gold)}
+.host .in:hover{color:var(--gold)}
+.i.gold{stroke:var(--gold)}
+.quote{background:var(--card);border-left-color:var(--gold);color:#FFFFFF}
+.ruled li:hover{background:rgba(255,255,255,.035)}
+.field input,.field textarea{background:#0D141D;color:#FFFFFF;border-color:var(--line-strong)}
+.field input:focus,.field textarea:focus{background:#0B1118;border-color:var(--gold)}
+.field input::placeholder{color:#5A697A}
+.consent input{accent-color:var(--gold)}
+.form-msg{background:#0D141D;border-left-color:var(--gold);color:#FFFFFF}
+.bar-cta{background:rgba(11,17,24,.94);border-top-color:var(--line)}
+/* Dark nautical chart styling for the Adriatic map */
+.kornati-map{background:#0D1822;border-color:var(--line-strong)}
+.kornati-map .leaflet-tile-pane{filter:invert(1) hue-rotate(188deg) saturate(.55) brightness(.88) contrast(1.06)}
+.map-pin{background:rgba(17,25,35,.94);color:#FFFFFF;border-color:rgba(224,184,92,.45);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.map-pin i{background:#6CC4DC}
+.map-pin.start i{background:var(--gold)}
+.leaflet-bar a{background:#15202D!important;color:#FFFFFF!important;border-bottom-color:rgba(255,255,255,.12)!important}
+.leaflet-control-attribution{background:rgba(11,17,24,.78)!important;color:#9AA8B8!important}
+.leaflet-control-attribution a{color:#E0B85C!important}
+
 </style>
 </head>
 <body>
@@ -725,7 +769,7 @@ figure{margin:0}
     var map = L.map(el, { center: [43.95, 15.24], zoom: 10, scrollWheelZoom: false, attributionControl: true });
     map.attributionControl.setPrefix(false);
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 15, minZoom: 8, attribution: "&copy; Esri" }).addTo(map);
-    L.polyline([[44.1194,15.2314],[44.035,15.145],[43.8906,15.1667],[43.805,15.325],[43.93,15.36],[44.1194,15.2314]], { color: "#142442", weight: 3, dashArray: "6, 8", opacity: 0.85 }).addTo(map);
+    L.polyline([[44.1194,15.2314],[44.035,15.145],[43.8906,15.1667],[43.805,15.325],[43.93,15.36],[44.1194,15.2314]], { color: "#E0B85C", weight: 2.8, dashArray: "6, 8", opacity: 0.85 }).addTo(map);
     [{ coords: [44.1194,15.2314], label: "Zadar", cls: "start" }, { coords: [43.8906,15.1667], label: "Telašćica PP", cls: "" }, { coords: [43.805,15.325], label: "Kornati NP", cls: "" }].forEach(function (p) {
       L.marker(p.coords, { icon: L.divIcon({ className: "", html: "<div class='map-pin " + p.cls + "'><i></i><span>" + p.label + "</span></div>", iconSize: [0,0], iconAnchor: [12,14] }) }).addTo(map);
     });
