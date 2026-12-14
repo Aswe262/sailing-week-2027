@@ -66,21 +66,30 @@ figure{margin:0}
 /* Bare, refined 18px line icons: NO pastel boxes */
 .i{width:18px;height:18px;flex:none;fill:none;stroke:var(--sea);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 
-/* Header */
-.top{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;align-items:center;gap:18px;min-height:66px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px/1 var(--f-sans);letter-spacing:-.01em;margin-right:auto}
-.brand svg{color:var(--sea)}
+/* Header: transparent over full-bleed hero, frosted paper on scroll */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;border-bottom:1px solid rgba(255,255,255,.14);color:#FFFFFF;transition:background .28s ease,border-color .28s ease,color .28s ease,box-shadow .28s ease}
+.top.scrolled,.top.open{background:rgba(250,249,246,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--rule);color:var(--ink);box-shadow:0 4px 24px rgba(24,32,38,.05)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 15.5px/1 var(--f-sans);letter-spacing:-.02em;margin-right:auto;color:inherit}
+.brand svg{color:#F6D79A;transition:color .28s}
+.top.scrolled .brand svg,.top.open .brand svg{color:var(--sea)}
 .nav{display:none}
 .top.open .nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--rule);padding:8px var(--gutter) 18px}
-.nav a{text-decoration:none;color:var(--ink-2);padding:12px 0;font-size:14px;font-weight:500;border-bottom:1px solid var(--rule);transition:color .15s}
-.nav a:hover{color:var(--ink)}
-.lang{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
-.lang button{border:0;background:none;padding:4px 2px;font:500 13px/1 var(--f-sans);color:var(--muted);cursor:pointer}
-.lang button[aria-pressed="true"]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.nav a{text-decoration:none;color:rgba(255,255,255,.86);padding:12px 0;font-size:14px;font-weight:500;border-bottom:1px solid var(--rule);transition:color .2s}
+.nav a:hover{color:#FFFFFF}
+.top.scrolled .nav a,.top.open .nav a{color:var(--ink-2)}
+.top.scrolled .nav a:hover,.top.open .nav a:hover{color:var(--ink)}
+.lang{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:rgba(255,255,255,.55)}
+.lang button{border:0;background:none;padding:4px 2px;font:500 13px/1 var(--f-sans);color:rgba(255,255,255,.68);cursor:pointer;transition:color .2s}
+.lang button[aria-pressed="true"]{color:#FFFFFF;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.top.scrolled .lang,.top.open .lang{color:var(--muted)}
+.top.scrolled .lang button,.top.open .lang button{color:var(--muted)}
+.top.scrolled .lang button[aria-pressed="true"],.top.open .lang button[aria-pressed="true"]{color:var(--ink)}
 .top .cta-head{display:none}
-.menu-btn{width:38px;height:38px;border:1px solid var(--rule-strong);background:transparent;border-radius:3px;display:grid;place-content:center;gap:4px;cursor:pointer}
-.menu-btn i{display:block;width:17px;height:1.5px;background:var(--ink)}
+.menu-btn{width:38px;height:38px;border:1px solid rgba(255,255,255,.35);background:transparent;border-radius:3px;display:grid;place-content:center;gap:4px;cursor:pointer;transition:border-color .25s}
+.menu-btn i{display:block;width:17px;height:1.5px;background:#FFFFFF;transition:background .25s}
+.top.scrolled .menu-btn,.top.open .menu-btn{border-color:var(--rule-strong)}
+.top.scrolled .menu-btn i,.top.open .menu-btn i{background:var(--ink)}
 
 /* 1. HERO: Full-bleed editorial photography, calm confident typography */
 .hero{position:relative;min-height:640px;display:flex;align-items:flex-end;padding:104px 0 68px;overflow:hidden;background:#1A3544}
@@ -227,7 +236,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
 
 @media (max-width:719px){
   :root{--gutter:20px}
-  .hero{min-height:500px;padding:56px 0 40px}
+  .hero{min-height:540px;padding:112px 0 44px}
   .hero h1{font-size:clamp(32px,9vw,42px)}
   .hero .cta .btn{flex:1 1 auto}
   .sec{padding:60px 0}
@@ -263,7 +272,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
   .top .nav,.top.open .nav{display:flex;position:static;flex-direction:row;gap:28px;padding:0;border:0;background:none;margin-right:auto;margin-left:36px}
   .top .brand{margin-right:0}
   .nav a{padding:0;border:0}
-  .hero{min-height:660px;padding:120px 0 76px}
+  .hero{min-height:700px;padding:156px 0 80px}
   .spread{grid-template-columns:1fr 1fr;gap:72px}
   .sec{padding:100px 0}
   .form-box{padding:38px}
@@ -288,7 +297,8 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
 .scroll-progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--sea),var(--cta));z-index:80;transition:width .08s linear;pointer-events:none}
 .nav a{position:relative}
 @media (min-width:960px){
-  .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--sea);transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+  .nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:#F6D79A;transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+  .top.scrolled .nav a::after{background:var(--sea)}
   .nav a:hover::after{transform:scaleX(1)}
 }
 @keyframes heroZoom{from{transform:scale(1.07)}to{transform:scale(1)}}
@@ -359,7 +369,6 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
       <a href="#topics" data-en="Topics">Témata</a>
       <a href="#week" data-en="The week">Týden na moři</a>
       <a href="#hosts" data-en="Our team">Náš tým</a>
-      <a href="#form" data-en="Register">Registrace</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="cs" aria-pressed="true">CS</button>
@@ -925,6 +934,14 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
   }
   buttons.forEach(function (b) { b.addEventListener("click", restartTyped); });
   restartTyped();
+
+  /* Transparent-to-frosted header on scroll */
+  function syncHeader() {
+    if (!top) return;
+    top.classList.toggle("scrolled", window.scrollY > 48);
+  }
+  window.addEventListener("scroll", syncHeader, { passive: true });
+  syncHeader();
 })();
 </script>
 </body>
