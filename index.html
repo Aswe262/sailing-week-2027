@@ -17,14 +17,14 @@
    Warm paper (#FAF9F6), stone (#F1EFE9), deep charcoal (#182026), Adriatic teal (#145C6E), terracotta (#C8542D).
    Editorial serif (Newsreader) paired with humanist sans (Plus Jakarta Sans). */
 :root{
-  --paper:#FAF9F6;
+  --paper:#FFFFFF;
   --white:#FFFFFF;
-  --stone:#F1EFE9;
+  --stone:#F5F8FA;
   --ink:#182026;
   --ink-2:#55606A;
   --muted:#848E96;
-  --rule:#DDD9D0;
-  --rule-strong:#C7C1B6;
+  --rule:#E4E9EE;
+  --rule-strong:#CCD5DE;
   --sea:#145C6E;
   --cta:#C8542D;
   --cta-hover:#B04420;
@@ -68,7 +68,7 @@ figure{margin:0}
 
 /* Header: transparent over full-bleed hero, frosted paper on scroll */
 .top{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;border-bottom:1px solid rgba(255,255,255,.14);color:#FFFFFF;transition:background .28s ease,border-color .28s ease,color .28s ease,box-shadow .28s ease}
-.top.scrolled,.top.open{background:rgba(250,249,246,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--rule);color:var(--ink);box-shadow:0 4px 24px rgba(24,32,38,.05)}
+.top.scrolled,.top.open{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--rule);color:var(--ink);box-shadow:0 4px 24px rgba(24,32,38,.05)}
 .top .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 15.5px/1 var(--f-sans);letter-spacing:-.02em;margin-right:auto;color:inherit}
 .brand svg{color:#F6D79A;transition:color .28s}
@@ -230,7 +230,7 @@ footer p.tbd{display:table}
 footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 24px}
 
 /* Mobile sticky CTA */
-.bar-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(250,249,246,.96);backdrop-filter:blur(10px);border-top:1px solid var(--rule);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));transition:transform .25s}
+.bar-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--rule);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));transition:transform .25s}
 .bar-cta .btn{width:100%}
 .bar-cta.off{transform:translateY(110%)}
 
@@ -343,7 +343,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
 .leaflet-control-attribution svg{display:none!important}
 .map-pin i{display:block;width:8px;height:8px;border-radius:50%;background:var(--sea);flex:none}
 .map-pin.start i{background:var(--cta)}
-.leaflet-control-attribution{font-size:10px!important;background:rgba(250,249,246,.8)!important}
+.leaflet-control-attribution{font-size:10px!important;background:rgba(255,255,255,.85)!important}
 
 .sec-cta{margin-top:32px}
 
