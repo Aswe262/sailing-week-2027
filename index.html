@@ -362,6 +362,51 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
 .bitem.lead-item{transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease}
 .bitem.lead-item:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(24,32,38,.06)}
 
+
+/* Light / Dark theme switch button & Option 1 dark mode (light is default) */
+.theme-btn{width:36px;height:36px;border:1px solid rgba(255,255,255,.32);background:transparent;color:#FFFFFF;border-radius:3px;display:inline-grid;place-items:center;cursor:pointer;flex:none;transition:border-color .2s,color .2s,background .2s}
+.theme-btn:hover{background:rgba(255,255,255,.12)}
+.theme-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .ic-sun{display:none}
+.top.scrolled .theme-btn,.top.open .theme-btn{border-color:var(--rule-strong);color:var(--ink)}
+.top.scrolled .theme-btn:hover,.top.open .theme-btn:hover{background:var(--stone)}
+
+:root[data-theme="dark"]{
+  --paper:#0D141B;
+  --white:#111B24;
+  --stone:#16222E;
+  --ink:#F1F5F9;
+  --ink-2:#9AA8B6;
+  --muted:#738394;
+  --rule:rgba(255,255,255,.09);
+  --rule-strong:rgba(255,255,255,.18);
+  --sea:#4AB0C8;
+  --cta:#DC6339;
+  --cta-hover:#C9532A;
+  color-scheme:dark;
+}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:none}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:block}
+:root[data-theme="dark"] .top.scrolled,:root[data-theme="dark"] .top.open{background:rgba(13,20,27,.92);color:#FFFFFF;box-shadow:0 6px 26px rgba(0,0,0,.38)}
+:root[data-theme="dark"] .top.scrolled .brand svg,:root[data-theme="dark"] .top.open .brand svg{color:#F6D79A}
+:root[data-theme="dark"] .top.scrolled .nav a,:root[data-theme="dark"] .top.open .nav a{color:rgba(241,245,249,.78)}
+:root[data-theme="dark"] .top.scrolled .nav a:hover,:root[data-theme="dark"] .top.open .nav a:hover{color:#FFFFFF}
+:root[data-theme="dark"] .top.scrolled .lang button[aria-pressed="true"],:root[data-theme="dark"] .top.open .lang button[aria-pressed="true"]{color:#FFFFFF}
+:root[data-theme="dark"] .top.scrolled .menu-btn i,:root[data-theme="dark"] .top.open .menu-btn i{background:#FFFFFF}
+:root[data-theme="dark"] .top.scrolled .theme-btn,:root[data-theme="dark"] .top.open .theme-btn{border-color:rgba(255,255,255,.22);color:#FFFFFF}
+:root[data-theme="dark"] .bar-cta{background:rgba(13,20,27,.95)}
+:root[data-theme="dark"] .ruled li:hover,:root[data-theme="dark"] .tindex li:hover,:root[data-theme="dark"] .incl li:hover,:root[data-theme="dark"] .lrow:hover{background:rgba(255,255,255,.04)}
+:root[data-theme="dark"] .form-box{background:#111B24;border-color:rgba(255,255,255,.14)}
+:root[data-theme="dark"] .field input,:root[data-theme="dark"] .field textarea{background:#0B1117;color:#FFFFFF;border-color:rgba(255,255,255,.16)}
+:root[data-theme="dark"] .field input:focus,:root[data-theme="dark"] .field textarea:focus{background:#0D141B;border-color:var(--sea)}
+:root[data-theme="dark"] .field input::placeholder{color:#5A6A7A}
+:root[data-theme="dark"] .kornati-map{background:#0B1520}
+:root[data-theme="dark"] .kornati-map .leaflet-tile-pane{filter:invert(1) hue-rotate(188deg) saturate(.55) brightness(.88) contrast(1.06)}
+:root[data-theme="dark"] .map-pin{background:rgba(17,27,36,.95);color:#FFFFFF;border-color:rgba(255,255,255,.24);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+:root[data-theme="dark"] .leaflet-bar a{background:#16222E!important;color:#FFFFFF!important;border-bottom-color:rgba(255,255,255,.14)!important}
+:root[data-theme="dark"] .leaflet-control-attribution{background:rgba(13,20,27,.82)!important;color:#9AA8B6!important}
+:root[data-theme="dark"] .leaflet-control-attribution a{color:#4AB0C8!important}
+
 </style>
 </head>
 <body>
@@ -385,6 +430,10 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
       <span>/</span>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Přepnout světlý a tmavý režim" title="Přepnout režim">
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
     <a class="btn sm cta-head" href="#form" data-en="Register your interest">Registrovat zájem</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button>
   </div>
@@ -828,8 +877,8 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
       [43.9300, 15.3600],
       [44.1194, 15.2314]
     ];
-    L.polyline(routePts, {
-      color: "#145C6E",
+    routeLine = L.polyline(routePts, {
+      color: html.getAttribute("data-theme") === "dark" ? "#4AB0C8" : "#145C6E",
       weight: 3,
       dashArray: "6, 8",
       opacity: 0.85
@@ -937,6 +986,23 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
       }, { passive: true });
     }
   }
+
+  /* Light / Dark theme toggle (Light by default) */
+  var themeBtn = document.getElementById("theme-btn");
+  var routeLine = null;
+  function setTheme(t) {
+    html.setAttribute("data-theme", t);
+    if (themeBtn) themeBtn.setAttribute("aria-pressed", String(t === "dark"));
+    if (routeLine) routeLine.setStyle({ color: t === "dark" ? "#4AB0C8" : "#145C6E" });
+    try { localStorage.setItem("theme", t); } catch (e) {}
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      setTheme(html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+  }
+  var savedTheme = null; try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
+  if (savedTheme === "dark") setTheme("dark"); else setTheme("light");
 })();
 </script>
 </body>
