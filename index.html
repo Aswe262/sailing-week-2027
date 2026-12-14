@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
 /* Human editorial design system: no SaaS card-box-itis, no pastel icon squares.
    Warm paper (#FAF9F6), stone (#F1EFE9), deep charcoal (#182026), Adriatic teal (#145C6E), terracotta (#C8542D).
@@ -319,6 +321,20 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
   .scroll-progress{display:none}
 }
 
+
+/* Real Adriatic map styling */
+.route{margin-bottom:36px;padding:0;border:0}
+.kornati-map{width:100%;height:340px;border:1px solid var(--rule);border-radius:3px;background:#DCEAF0;z-index:1}
+@media (min-width:720px){.kornati-map{height:410px}}
+.route figcaption{text-align:left;font-size:13px;color:var(--muted);margin-top:10px}
+.map-pin{display:inline-flex;align-items:center;gap:7px;width:max-content;white-space:nowrap;font:700 12.5px/1 var(--f-sans);color:var(--ink);background:rgba(255,255,255,.96);padding:6px 11px;border-radius:3px;border:1px solid var(--rule-strong);box-shadow:0 4px 14px rgba(24,32,38,.16)}
+.kornati-map img{max-width:none!important}
+.kornati-map .leaflet-tile-pane{filter:saturate(.85) contrast(.98)}
+.leaflet-control-attribution svg{display:none!important}
+.map-pin i{display:block;width:8px;height:8px;border-radius:50%;background:var(--sea);flex:none}
+.map-pin.start i{background:var(--cta)}
+.leaflet-control-attribution{font-size:10px!important;background:rgba(250,249,246,.8)!important}
+
 </style>
 </head>
 <body>
@@ -548,14 +564,8 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
     </div>
 
     <figure class="route">
-      <svg viewBox="0 0 880 110" role="img" aria-label="Zadar, Kornati National Park, Telašćica Nature Park">
-        <path d="M100 76 C250 18 360 18 440 44 S 660 84 780 50" fill="none" stroke="var(--sea)" stroke-width="1.8" stroke-dasharray="4 8" stroke-linecap="round" opacity=".7"/>
-        <g fill="var(--sea)"><circle cx="100" cy="76" r="5"/><circle cx="440" cy="44" r="5"/><circle cx="780" cy="50" r="5"/></g>
-        <g fill="currentColor" font-family="inherit" font-size="14" font-weight="600" text-anchor="middle">
-          <text x="100" y="102">Zadar</text><text x="440" y="22">Kornati NP</text><text x="780" y="80">Telašćica PP</text>
-        </g>
-      </svg>
-      <figcaption data-en="Sailing area. Starting marina and route to be confirmed.">Oblast plavby. Výchozí marinu a trasu upřesníme.</figcaption>
+      <div id="kornati-map" class="kornati-map" role="region" aria-label="Mapa oblasti plavby: Zadar, Telašćica PP a Kornati NP"></div>
+      <figcaption data-en="Sailing area: Zadar, Telašćica Nature Park and Kornati National Park. Exact starting marina and route to be confirmed.">Oblast plavby: Zadar, přírodní park Telašćica a národní park Kornati. Přesnou výchozí marinu a trasu upřesníme.</figcaption>
     </figure>
 
     <div class="gal">
@@ -818,6 +828,58 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     els.forEach(function (el) { revIO.observe(el); });
   }
+
+  /* Real interactive map of Zadar, Telascica & Kornati */
+  function initMap() {
+    var el = document.getElementById("kornati-map");
+    if (!el || typeof L === "undefined") return;
+    var map = L.map(el, {
+      center: [43.95, 15.24],
+      zoom: 10,
+      scrollWheelZoom: false,
+      attributionControl: true
+    });
+    map.attributionControl.setPrefix(false);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 15,
+      minZoom: 8,
+      attribution: "&copy; Esri"
+    }).addTo(map);
+
+    var routePts = [
+      [44.1194, 15.2314],
+      [44.0350, 15.1450],
+      [43.8906, 15.1667],
+      [43.8050, 15.3250],
+      [43.9300, 15.3600],
+      [44.1194, 15.2314]
+    ];
+    L.polyline(routePts, {
+      color: "#145C6E",
+      weight: 3,
+      dashArray: "6, 8",
+      opacity: 0.85
+    }).addTo(map);
+
+    var pins = [
+      { coords: [44.1194, 15.2314], label: "Zadar", cls: "start" },
+      { coords: [43.8906, 15.1667], label: "Telašćica PP", cls: "" },
+      { coords: [43.8050, 15.3250], label: "Kornati NP", cls: "" }
+    ];
+    pins.forEach(function (p) {
+      L.marker(p.coords, {
+        icon: L.divIcon({
+          className: "",
+          html: "<div class='map-pin " + p.cls + "'><i></i><span>" + p.label + "</span></div>",
+          iconSize: [0, 0],
+          iconAnchor: [12, 14]
+        })
+      }).addTo(map);
+    });
+    map.fitBounds([[43.76, 15.08], [44.15, 15.42]], { padding: [24, 24] });
+  }
+  if (document.readyState === "complete") initMap();
+  else window.addEventListener("load", initMap);
 })();
 </script>
 </body>
