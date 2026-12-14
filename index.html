@@ -336,6 +336,12 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
 .leaflet-control-attribution{font-size:10px!important;background:rgba(250,249,246,.8)!important}
 
 .sec-cta{margin-top:32px}
+
+.hero-rot{display:inline-block;min-height:1.1em}
+.caret{display:inline-block;width:3px;height:.82em;margin-left:5px;vertical-align:-.06em;background:#F6D79A;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.caret{display:none}}
+
 </style>
 </head>
 <body>
@@ -374,8 +380,8 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy">
-      <h1 data-en="Grow your business with peers who understand. <em>At sea.</em>">Rozvíjejte firmu s lidmi, kteří vám rozumí. <em>Na moři.</em></h1>
-      <p class="sub" data-en="A week on a catamaran in Croatia for company owners and senior managers. Open conversations with peers in your position, an expert business programme and a tailored company analysis within 7 days after the trip.">Týden na katamaránu v Chorvatsku pro majitele firem a vrcholové manažery. Otevřené rozhovory s lidmi ve vaší pozici, odborný program a písemná analýza vaší firmy do 7 dní po návratu.</p>
+      <h1><span data-en="Grow your business">Rozvíjejte firmu</span><br><em class="hero-rot"><span id="hero-typed">s dalšími lídry. Na moři.</span><span class="caret" aria-hidden="true"></span></em></h1>
+      <p class="sub" data-en="Spend a week on a catamaran in Croatia with company owners facing the same challenges. Open conversations, expert input and a tailored analysis of your company within 7 days.">Setkejte se na týden na katamaránu v Chorvatsku s majiteli firem, kteří řeší totéž co vy. Otevřené rozhovory, odborný vstup a analýza vaší firmy do 7 dní.</p>
       <div class="cta">
         <a class="btn" id="hero-cta" href="#form"><span data-en="Register your interest">Registrovat zájem</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn ghost" href="#week" data-en="How the week works">Jak týden probíhá</a>
@@ -886,6 +892,39 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
   }
   if (document.readyState === "complete") initMap();
   else window.addEventListener("load", initMap);
+
+  /* EB21-inspired hero headline typewriter (CS / EN aware) */
+  var typedEl = document.getElementById("hero-typed");
+  var PHRASES = {
+    cs: ["s dalšími lídry. Na moři.", "s lidmi, kteří vám rozumí.", "s analýzou na míru."],
+    en: ["with fellow leaders. At sea.", "with peers who understand.", "with a tailored analysis."]
+  };
+  var tTimer = null, pIdx = 0, cIdx = 0, del = false;
+  function restartTyped() {
+    if (!typedEl) return;
+    if (tTimer) clearTimeout(tTimer);
+    var list = PHRASES[lang] || PHRASES.cs;
+    if (prefersReduced) { typedEl.textContent = list[0]; return; }
+    pIdx = 0; cIdx = list[0].length; del = false;
+    typedEl.textContent = list[0];
+    function step() {
+      var cur = (PHRASES[lang] || PHRASES.cs)[pIdx];
+      if (!del) {
+        cIdx++;
+        typedEl.textContent = cur.slice(0, cIdx);
+        if (cIdx >= cur.length) { del = true; tTimer = setTimeout(step, 2600); return; }
+        tTimer = setTimeout(step, 52);
+      } else {
+        cIdx--;
+        typedEl.textContent = cur.slice(0, cIdx);
+        if (cIdx <= 0) { del = false; pIdx = (pIdx + 1) % (PHRASES[lang] || PHRASES.cs).length; tTimer = setTimeout(step, 280); return; }
+        tTimer = setTimeout(step, 28);
+      }
+    }
+    tTimer = setTimeout(function () { del = true; step(); }, 2800);
+  }
+  buttons.forEach(function (b) { b.addEventListener("click", restartTyped); });
+  restartTyped();
 })();
 </script>
 </body>
