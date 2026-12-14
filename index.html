@@ -255,7 +255,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
   .bitem{padding:32px 0}
   .bitem.lead-item{grid-column:1/-1;margin-inline:0;padding:38px 40px;grid-template-columns:180px 1fr;align-items:center;column-gap:36px;border-bottom:1px solid var(--rule)}
   .bitem.lead-item .num{grid-row:1/3;font-size:52px}
-  .lrow{grid-template-columns:44px 1fr auto}
+  .lrow{grid-template-columns:1fr auto}
   .tindex{grid-template-columns:1fr 1fr;column-gap:56px}
   .stages{grid-template-columns:repeat(3,1fr);gap:40px}
   .incl{grid-template-columns:1fr 1fr;column-gap:56px}
@@ -323,7 +323,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
 .bitem:not(.lead-item):hover{transform:translateY(-3px)}
 
 /* Scroll-triggered reveal (progressive: only hides when JS adds .js-anim) */
-.js-anim .rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+.js-anim .rv{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .82s cubic-bezier(.16,1,.3,1),transform .82s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms);will-change:opacity,transform}
 .js-anim .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .hero-bg,.hero-meta-top,.hero h1,.hero .sub,.hero .cta,.hero .facts-line{animation:none!important}
@@ -351,6 +351,19 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
 .caret{display:inline-block;width:3px;height:.82em;margin-left:5px;vertical-align:-.06em;background:#F6D79A;animation:blink 1s step-end infinite}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.caret{display:none}}
+
+
+/* Upgraded modern animations: button sheen, map pin pulse, smooth image reveal, parallax photo */
+.btn{position:relative;overflow:hidden}
+.btn::before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.22),transparent);transition:left .55s ease}
+.btn:hover::before{left:130%}
+@keyframes pinPulse{0%{box-shadow:0 0 0 0 rgba(20,92,110,.45)}70%{box-shadow:0 0 0 9px rgba(20,92,110,0)}100%{box-shadow:0 0 0 0 rgba(20,92,110,0)}}
+@keyframes pinPulseStart{0%{box-shadow:0 0 0 0 rgba(200,84,45,.5)}70%{box-shadow:0 0 0 10px rgba(200,84,45,0)}100%{box-shadow:0 0 0 0 rgba(200,84,45,0)}}
+.map-pin i{animation:pinPulse 2.4s ease-out infinite}
+.map-pin.start i{animation:pinPulseStart 2.4s ease-out infinite}
+.photo-break img{transition:transform .25s ease-out;will-change:transform}
+.bitem.lead-item{transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease}
+.bitem.lead-item:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(24,32,38,.06)}
 
 </style>
 </head>
@@ -484,7 +497,6 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
       </div>
       <div class="ledger">
       <div class="lrow">
-        <span class="lnum">01</span>
         <div>
           <h3 data-en="Fully organised sailing week">Plně zorganizovaná plavba</h3>
           <p data-en="7 nights on a 45 to 46 ft catamaran, skipper, marinas, food, drinks within a limit and flights.">7 nocí na katamaránu 45 až 46 stop, skipper, přístavy, jídlo, nápoje v limitu a letenky.</p>
@@ -492,7 +504,6 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
         <div class="lval" style="color:var(--sea);font-weight:600" data-en="Included">Součást balíčku</div>
       </div>
       <div class="lrow">
-        <span class="lnum">02</span>
         <div>
           <h3 data-en="Expert programme">Odborný program</h3>
           <p data-en="Workshops, moderated discussions between guests and one-to-ones with two hosts.">Workshopy, moderované diskuse mezi hosty a individuální rozhovory s oběma hostiteli.</p>
@@ -500,7 +511,6 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
         <div class="lval" style="color:var(--sea);font-weight:600" data-en="Included">Součást balíčku</div>
       </div>
       <div class="lrow">
-        <span class="lnum">03</span>
         <div>
           <h3 data-en="Analysis of your company">Analýza vaší firmy</h3>
           <p data-en="Communication, processes and marketing, based on interviews and data the hosts collect during the week.">Komunikace, procesy a marketing, z rozhovorů a dat, která hostitelé během týdne sesbírají.</p>
@@ -557,12 +567,12 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
 
     <div class="stages">
       <div class="stage">
-        <div class="st-k" data-en="01 · Arrival">01 · Příjezd</div>
+        <div class="st-k" data-en="Arrival">Příjezd</div>
         <h3 data-en="Check in, everything is arranged">Nalodění, vše je zařízeno</h3>
         <p data-en="We meet near Zadar. From the moment you arrive, the boat, skipper, marinas and meals are taken care of.">Sejdeme se u Zadaru. Od příletu se o loď, skippera, přístavy i jídlo staráme my.</p>
       </div>
       <div class="stage">
-        <div class="st-k" data-en="02 · Typical day">02 · Běžný den</div>
+        <div class="st-k" data-en="Typical day">Běžný den</div>
         <h3 data-en="Session, sailing, evening ashore">Program, plavba, večer na břehu</h3>
         <div class="day">
           <div><b data-en="Morning">Ráno</b><span data-en="Big breakfast, then a workshop or one-to-ones with the hosts.">Velká snídaně, potom workshop nebo individuální rozhovory s hostiteli.</span></div>
@@ -571,7 +581,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
         </div>
       </div>
       <div class="stage">
-        <div class="st-k" data-en="03 · After the trip">03 · Po návratu</div>
+        <div class="st-k" data-en="After the trip">Po návratu</div>
         <h3 data-en="Your company analysis in 7 days">Analýza vaší firmy do 7 dní</h3>
         <p data-en="The hosts interview each company during the week. Within one week after the trip you receive your tailored analysis.">Hostitelé s každou firmou během týdne vedou rozhovor. Do týdne po plavbě dostanete analýzu na míru.</p>
       </div>
@@ -905,6 +915,48 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);f
   }
   window.addEventListener("scroll", syncHeader, { passive: true });
   syncHeader();
+
+  /* Animated count-up on benefit figures + gentle parallax on cockpit photo */
+  if (!prefersReduced && "IntersectionObserver" in window) {
+    var nums = document.querySelectorAll(".bitem .num");
+    var numIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        numIO.unobserve(el);
+        var full = el.textContent.trim();
+        var m = full.match(/^(\d+)(.*)$/);
+        if (!m) return;
+        var target = parseInt(m[1], 10), suffix = m[2], start = performance.now(), dur = 750;
+        function tick(now) {
+          var p = Math.min(1, (now - start) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.max(1, Math.round(eased * target)) + suffix;
+          if (p < 1) requestAnimationFrame(tick); else el.textContent = full;
+        }
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.4 });
+    nums.forEach(function (n) { numIO.observe(n); });
+
+    var pbImg = document.querySelector(".photo-break img");
+    if (pbImg) {
+      var pTick = false;
+      window.addEventListener("scroll", function () {
+        if (pTick) return;
+        pTick = true;
+        requestAnimationFrame(function () {
+          var r = pbImg.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) {
+            var ratio = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+            var y = (ratio - 0.5) * 36;
+            pbImg.style.transform = "scale(1.08) translateY(" + y.toFixed(1) + "px)";
+          }
+          pTick = false;
+        });
+      }, { passive: true });
+    }
+  }
 })();
 </script>
 </body>
